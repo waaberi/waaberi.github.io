@@ -36,6 +36,8 @@ jobs:
       - name: Build
         run: |
           hugo --minify
+          mkdir -p ./public/videos
+          cp ./videos/deliverable-3.mp4 ./public/videos/deliverable-3.mp4
           echo "${{ env.CUSTOM_DOMAIN }}" > ./public/CNAME
 
       # Let GitHub know we’re deploying a Pages site (sets correct artifact expectations)
