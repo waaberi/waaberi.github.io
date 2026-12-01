@@ -36,9 +36,9 @@ projects:
   - name: "Sentinel"
     url: "https://github.com/samith01/NationalBankHachathon"
     description: "Trading-bias analysis and what-if simulations with FastAPI and XGBoost."
-  - name: "Synacor VM"
-    url: "https://github.com/waaberi/VM_Challenge_In_Python"
-    description: "A 15-bit Python VM with 22 opcodes and execution tracing."
+  - name: "Coplanar"
+    url: "https://devpost.com/software/coplanar"
+    description: "Collaborative 3D modeling across desktop Blender and VR."
 communityTitle: "Community"
 community:
   - organization: "IEEE uOttawa"
