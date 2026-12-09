@@ -1277,24 +1277,41 @@
     btn.addEventListener('click', () => switchModule(btn.dataset.module));
   });
 
-  // Theme toggle
-  try {
-    if (localStorage.getItem('algo-studio-theme') === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      dom.themeBtn.textContent = 'Light';
+  // Theme toggle (follows system prefers-color-scheme until manually overridden)
+  const darkMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function getSavedTheme() {
+    try {
+      const v = localStorage.getItem('algo-studio-theme');
+      return v === 'dark' || v === 'light' ? v : null;
+    } catch {
+      return null;
     }
-  } catch {}
+  }
+  function isDarkTheme() {
+    const saved = getSavedTheme();
+    if (saved) return saved === 'dark';
+    return !!(darkMedia && darkMedia.matches);
+  }
+  function syncThemeBtn() {
+    dom.themeBtn.textContent = isDarkTheme() ? 'Light' : 'Dark';
+  }
+  syncThemeBtn();
+  if (darkMedia && darkMedia.addEventListener) {
+    darkMedia.addEventListener('change', () => {
+      if (!getSavedTheme()) syncThemeBtn();
+    });
+  }
   dom.themeBtn.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (isDark) {
+    const next = isDarkTheme() ? 'light' : 'dark';
+    const sys = darkMedia && darkMedia.matches ? 'dark' : 'light';
+    if (next === sys) {
       document.documentElement.removeAttribute('data-theme');
-      dom.themeBtn.textContent = 'Dark';
-      try { localStorage.setItem('algo-studio-theme', 'light'); } catch {}
+      try { localStorage.removeItem('algo-studio-theme'); } catch {}
     } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      dom.themeBtn.textContent = 'Light';
-      try { localStorage.setItem('algo-studio-theme', 'dark'); } catch {}
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('algo-studio-theme', next); } catch {}
     }
+    syncThemeBtn();
   });
 
   dom.zoomInBtn.addEventListener('click', () => viewport.zoomCenter(1.18));
