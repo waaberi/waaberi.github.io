@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSI 2110 — Data Structures &amp; Algorithms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/studio.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Data structures">
+        <div class="nav-group">
+          <div class="nav-label">Trees</div>
+          <button class="nav-item active" data-module="avl">AVL Tree</button>
+          <button class="nav-item" data-module="tree24">(2,4) Tree</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Heaps</div>
+          <button class="nav-item" data-module="heap">Binary Heap</button>
+          <button class="nav-item" data-module="heapsort">HeapSort</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Graphs</div>
+          <button class="nav-item" data-module="graph-editor">Graph &amp; Matrix</button>
+          <button class="nav-item" data-module="bfs">BFS</button>
+          <button class="nav-item" data-module="dfs">DFS</button>
+          <button class="nav-item" data-module="dijkstra">Dijkstra</button>
+          <button class="nav-item" data-module="prim">Prim</button>
+          <button class="nav-item" data-module="kruskal">Kruskal</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost" id="theme-btn">Dark</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="toolbar" id="toolbar"></header>
+
+      <section class="stage" id="stage">
+        <svg class="stage-svg" id="stage-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="-10000" y="-10000" width="20000" height="20000" fill="transparent" data-pan-bg="1"></rect>
+          <g class="stage-world" id="stage-world"></g>
+        </svg>
+
+        <div class="zoom-bar">
+          <button id="zoom-out-btn" title="Zoom out">−</button>
+          <button id="zoom-fit-btn" title="Fit (F)">Fit</button>
+          <button id="zoom-in-btn" title="Zoom in">+</button>
+        </div>
+
+        <div class="edge-popover" id="edge-popover">
+          <span class="mono" id="edge-pop-label" style="font-size:11.5px;">A—B</span>
+          <input type="number" class="input input-w" id="edge-pop-weight" step="1" />
+          <button class="btn btn-solid" id="edge-pop-save">Set</button>
+          <button class="btn" id="edge-pop-del">Remove</button>
+          <button class="btn btn-ghost" id="edge-pop-close">×</button>
+        </div>
+      </section>
+
+      <footer class="stepbar">
+        <div class="step-text" id="step-text"></div>
+        <div class="step-nav">
+          <div class="step-dots" id="step-dots"></div>
+          <span class="step-count" id="step-count"></span>
+          <button class="btn" id="btn-prev" title="Previous step (←)">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 2.5L4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Prev
+          </button>
+          <button class="btn btn-solid" id="btn-next" title="Next step (→)">
+            Next
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="panel" id="panel">
+      <div class="panel-tabs" id="panel-tabs"></div>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/avl.js"></script>
+  <script src="js/tree24.js"></script>
+  <script src="js/heap.js"></script>
+  <script src="js/graph-model.js"></script>
+  <script src="js/graph-algos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
